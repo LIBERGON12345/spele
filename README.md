@@ -4,3 +4,4 @@ Nokrāso visu zemi.
 Relaksējies kamēr spēlē
 
 
+Klasesbiedra atsauksme: viss bija labi man patika.

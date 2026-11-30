@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zemes krāsotājs</title>
+<style>
+/* Pamata izkārtojums — šīs rindas nemaini */
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+.panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
+.panelis p { margin: 8px 0; font-size: 18px; }
+button, input { font: inherit; padding: 10px 16px; margin: 4px; }
+button { cursor: pointer; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1 id="nosaukums">Zemes krāsotājs</h1>
+<p id="apraksts">Krāso zemi un gūsti palīglīdzekļus lai ātrāk nokrāsotu zemi.</p>
+<div class="panelis">
+  <p id="punkti">Punkti: 100</p>
+  <p id="dzivibas">Dzīvības: 1</p>
+  <p id="merkis">Mērķis: 100 - 50 = 50</p>
+</div>
+<script>
+// === 1. UZDEVUMS — MAINI ŠEIT: spēles sākuma dati ===
+const nosaukums = "Zemes krāsotājs";
+const apraksts = "Krāso zemi un gūsti palīglīdzekļus lai ātrāk nokrāsotu zemi.";
+let punkti = 50 + 50;
+let dzivibas = 3;
+const merkaPunkti = 100;
+let lidzMerkim = merkaPunkti - 100;
+
+punkti = punkti + 50;
+dzivibas = dzivibas - 1;
+
+// === GATAVĀ PARĀDĪŠANAS DAĻA (3. uzdevumā papildini ar mērķa rindu) ===
+document.getElementById("Zemes krāsotājs").textContent = nosaukums;
+document.getElementById("krāsains").textContent = apraksts;
+document.getElementById("20").textContent = "Punkti: " + punkti;
+document.getElementById("0").textContent = "Dzīvības: " + dzivibas;
+document.getElementById("100").textContent = "Līdz uzvarai vēl: " + lidzMerkim + " punkti";
+</script>
+</body>
+</html>

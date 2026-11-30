@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mana spēle</title>
+<title>Zemes krāsotājs</title>
 <style>
 /* Pamata izkārtojums — šīs rindas nemaini */
 body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; }
@@ -14,33 +14,38 @@ img, audio { max-width: 100%; }
 
 /* NOFORMĒ ŠEIT: pielieto 2.1. un 2.2. nodarbībā apgūto CSS */
 body {
-  background-color: #ffffff;
-  color: #222222;
+  background-color: #d40d0d;
+  color: #d84f00;
 }
 
 h1 {
-  color: #222222;
+  color: #000000;
+  font-size: 36px;
+  text-align: center;
 }
 
 .noteikumi {
-  background-color: #f1f5f9;
-  color: #222222;
-  padding: 12px;
-}
+  background-color: #000000;
+  color: #ce2323;
+  padding: 16px;
+border-radius: 12px;}
 
 .laukums {
   width: 360px;
-  padding: 12px;
-  border: 2px solid #94a3b8;
-  background-color: #f8fafc;
+  padding: 20px;
+  border: 2px solid #d9ee1a;
+  background-color: #000000;
   box-sizing: border-box;
-}
+border-radius: 12px;
+margin: 20px auto;
+max-width: 100%;
+text-align: center;}
 
 button {
-  background-color: #245b91;
-  color: #ffffff;
+  background-color: #d84f00;
+  color: #000000;
   border: 0;
-}
+border-radius: 8px;}
 </style>
 </head>
 <body>
@@ -53,9 +58,9 @@ button {
 </section>
 <div class="laukums">
   <h2>Spēles laukums</h2>
-  <img src="atteli/C:\Users\Jpupols\Desktop\Desktopdatorika9-tema2\atteli\varonis.png" alt="Krāsotājs" width="128">
-  <p>Skaņas efekta nozīme spēlē:</p>
-  <audio controls src="skanas/"C:\Users\Jpupols\Desktop\Desktopdatorika9-tema2\skanas\klikskis - Copy.wav"></audio>
+  <img src="C:\Users\Jpupols\Desktop\Desktopdatorika9-tema2\atteli\varonis.png" alt="Krāsotājs" width="128">
+  <p>Kad krāsosi zemi būs skaņa</p>
+  <audio controls src="C:\Users\Jpupols\Desktop\Desktopdatorika9-tema2\skanas\klikskis - Copy.wav"></audio>
   <p id="punkti">Punkti: 0</p>
   <button onclick="savakt()">Savākt punktu</button>
 </div>
