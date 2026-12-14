@@ -8,39 +8,43 @@
 /* Pamata izkārtojums — šīs rindas nemaini */
 body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
 .panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
-.panelis p { margin: 8px 0; font-size: 18px; }
-button, input { font: inherit; padding: 10px 16px; margin: 4px; }
-button { cursor: pointer; }
+label { display: block; font-weight: bold; margin-top: 6px; }
+button, input { font: inherit; padding: 10px 14px; margin: 6px 0; }
+input { display: block; width: 100%; max-width: 240px; box-sizing: border-box; }
+button { cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; margin-top: 10px; }
+#atbilde { font-size: 18px; font-weight: bold; margin: 14px 0 4px; }
 img { max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<h1 id="nosaukums">Zemes krāsotājs</h1>
-<p id="apraksts">Krāso zemi un gūsti palīglīdzekļus lai ātrāk nokrāsotu zemi.</p>
+<h1>Zemes krāsotājs</h1>
+<p id="noteikumi">Noteikumi: Lai uzvarētu spēlē "Zemes krāsotājs", tev jānokrāso visa zeme, savācot vismaz 100 punktus.</p>
+
 <div class="panelis">
-  <p id="punkti">Punkti: 100</p>
-  <p id="dzivibas">Dzīvības: 1</p>
-  <p id="merkis">Mērķis: 100 - 50 = 50</p>
+  <label for="skaits">Nokrāsotās zemes punkti</label>
+  <input id="skaits" type="number" value="0">
+  <button onclick="parbaudit()">Pārbaudīt</button>
+  <p id="atbilde">Ievadi nokrāsotās zemes punktus un nospied pogu.</p>
 </div>
 <script>
-// === 1. UZDEVUMS — MAINI ŠEIT: spēles sākuma dati ===
-const nosaukums = "Zemes krāsotājs";
-const apraksts = "Krāso zemi un gūsti palīglīdzekļus lai ātrāk nokrāsotu zemi.";
-let punkti = 50 + 50;
-let dzivibas = 3;
-const merkaPunkti = 100;
-let lidzMerkim = merkaPunkti - 100;
+function parbaudit() {
+  // === GATAVĀ DAĻA — nolasa ievadīto punktu skaitu (nemaini) ===
+  const punkti = Number(document.getElementById("skaits").value);
+  let zina = "";
 
-punkti = punkti + 50;
-dzivibas = dzivibas - 1;
+  // === 2. un 3. UZDEVUMS — MAINI ŠEIT: punktu pārbaude ar if / else if / else ===
+  if (punkti < 0) {
+    zina = "Kļūda: nokrāsotās zemes punkti nevar būt negatīvi!";
+  } else if (punkti >= 100) {
+    zina = "Uzvara! Visa zeme ir nokrāsota!";
+  } else {
+    zina = "Turpini krāsot! Līdz visai zemei vēl pietrūkst: " + (100 - punkti);
+  }
 
-// === GATAVĀ PARĀDĪŠANAS DAĻA (3. uzdevumā papildini ar mērķa rindu) ===
-document.getElementById("Zemes krāsotājs").textContent = nosaukums;
-document.getElementById("krāsains").textContent = apraksts;
-document.getElementById("20").textContent = "Punkti: " + punkti;
-document.getElementById("0").textContent = "Dzīvības: " + dzivibas;
-document.getElementById("100").textContent = "Līdz uzvarai vēl: " + lidzMerkim + " punkti";
+  // === GATAVĀ DAĻA — parāda izvēlēto ziņu lapā (nemaini) ===
+  document.getElementById("atbilde").textContent = zina;
+}
 </script>
 </body>
 </html>
